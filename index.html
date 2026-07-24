@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Watkins Family Reunion — 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2B39;
+    --ink-2:#233647;
+    --gold:#E8A93B;
+    --coral:#E85C4A;
+    --green:#4C7A63;
+    --paper:#FBF3E3;
+    --paper-2:#F5E9D3;
+    --charcoal:#2A2118;
+    --line: rgba(251,243,227,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Karla', sans-serif;
+    background:var(--paper);
+    color:var(--charcoal);
+    line-height:1.5;
+    padding-bottom:60px;
+  }
+  h1,h2,h3, .display{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.02em;
+    font-weight:400;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink); color:var(--paper);
+    border-bottom: 3px solid var(--gold);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand{ font-family:'Bebas Neue'; font-size:22px; letter-spacing:0.06em; }
+  .brand span{ color:var(--gold); }
+  .navlinks{ display:flex; gap:28px; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; font-weight:600; }
+  .navlinks a{ text-decoration:none; opacity:0.85; transition:opacity .15s, color .15s; }
+  .navlinks a:hover{ opacity:1; color:var(--gold); }
+  .navlinks a:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; }
+
+  /* HERO — event pass */
+  .hero{ background:var(--ink); color:var(--paper); padding:72px 0 56px; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px; align-items:end; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:6px 14px; margin-bottom:22px;
+  }
+  .hero h1{ font-size:clamp(52px, 9vw, 96px); line-height:0.92; }
+  .hero h1 .em{ color:var(--gold); }
+  .hero p.sub{ margin-top:18px; max-width:44ch; font-size:17px; color:var(--paper-2); }
+  .hero-meta{ display:flex; gap:28px; margin-top:32px; flex-wrap:wrap; }
+  .hero-meta div{ font-family:'IBM Plex Mono'; }
+  .hero-meta .k{ font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); }
+  .hero-meta .v{ font-size:16px; margin-top:4px; }
+
+  /* ticket stub */
+  .ticket{
+    background:var(--paper); color:var(--charcoal);
+    border-radius:14px; padding:26px 24px; position:relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    transform: rotate(2deg);
+  }
+  .ticket::before{
+    content:''; position:absolute; left:-14px; top:50%; transform:translateY(-50%);
+    width:28px; height:28px; background:var(--ink); border-radius:50%;
+  }
+  .ticket::after{
+    content:''; position:absolute; right:-14px; top:50%; transform:translateY(-50%);
+    width:28px; height:28px; background:var(--ink); border-radius:50%;
+  }
+  .ticket .perf{ border-top:2px dashed var(--charcoal); opacity:0.25; margin:16px 0; }
+  .ticket .row{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:13px; margin:6px 0; }
+  .ticket .row .k{ text-transform:uppercase; letter-spacing:0.08em; opacity:0.55; }
+  .ticket-link{ color:var(--coral); font-weight:600; text-decoration:none; }
+  .ticket-link:hover, .ticket-link:focus-visible{ text-decoration:underline; }
+  .ticket .admit{ font-family:'Bebas Neue'; font-size:34px; color:var(--coral); }
+  .admit-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .link-btn{
+    background:none; border:none; cursor:pointer; font-family:'IBM Plex Mono'; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--green); font-weight:600; padding:4px 0;
+  }
+  .link-btn:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+  .guest-panel{ margin-top:10px; padding-top:10px; border-top:1px dashed rgba(42,33,24,0.15); }
+  .guest-list{ display:flex; flex-direction:column; gap:6px; }
+  .guest-line{ display:flex; gap:6px; align-items:center; }
+  .guest-line input{
+    flex:1; font-family:'Karla'; font-size:13px; border:1px solid var(--paper-2); border-radius:6px;
+    padding:7px 9px; background:#fff;
+  }
+  .guest-line input:focus-visible{ outline:2px solid var(--green); outline-offset:1px; }
+  .rm-guest{
+    width:26px; height:26px; border-radius:6px; border:1px solid var(--paper-2); background:#fff;
+    color:var(--coral); cursor:pointer; font-size:15px; line-height:1;
+  }
+  .rm-guest:focus-visible{ outline:2px solid var(--coral); outline-offset:2px; }
+  .countdown{ display:flex; gap:10px; margin-top:6px; }
+  .countdown .cell{ text-align:center; }
+  .countdown .num{ font-family:'IBM Plex Mono'; font-weight:600; font-size:22px; background:var(--ink); color:var(--gold); border-radius:8px; padding:8px 10px; min-width:48px; }
+  .countdown .lab{ font-size:10px; text-transform:uppercase; letter-spacing:0.08em; margin-top:4px; opacity:0.6; }
+
+  section{ padding:64px 0; }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:10px;}
+  .section-head h2{ font-size:40px; }
+  .section-head .tag{ font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--green); background:rgba(76,122,99,0.12); border-radius:999px; padding:6px 14px; }
+
+  /* AGENDA */
+  .tabs{ display:flex; gap:10px; margin-bottom:24px; border-bottom:2px solid var(--paper-2); }
+  .tab{
+    font-family:'Bebas Neue'; font-size:20px; letter-spacing:0.04em;
+    background:none; border:none; cursor:pointer; padding:12px 6px; color:var(--charcoal); opacity:0.4;
+    border-bottom:3px solid transparent; position:relative; top:2px;
+  }
+  .tab.active{ opacity:1; border-bottom-color:var(--coral); color:var(--coral); }
+  .tab:focus-visible{ outline:2px solid var(--coral); outline-offset:3px; }
+  .day-panel{ display:none; }
+  .day-panel.active{ display:block; }
+  .agenda-item{
+    display:grid; grid-template-columns: 122px 1fr; gap:18px;
+    padding:16px 0; border-bottom:1px solid var(--paper-2);
+  }
+  .agenda-item .time{ font-family:'IBM Plex Mono'; font-size:13px; color:var(--green); font-weight:600; }
+  .agenda-item .what{ font-weight:700; }
+  .agenda-item .where{ font-size:13px; opacity:0.6; margin-top:2px; }
+
+  /* CARDS grid (meals / shirts) */
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .grid3.grid-2col{ grid-template-columns:repeat(2,1fr); max-width:680px; }
+  .card{
+    background:#fff; border:1px solid var(--paper-2); border-radius:12px; padding:20px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .card h3{ font-size:24px; }
+  .card .price{ font-family:'IBM Plex Mono'; font-weight:600; color:var(--coral); font-size:15px; }
+  .card p{ font-size:14px; opacity:0.75; flex:1; }
+  .btn{
+    font-family:'Karla'; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.04em;
+    border:none; border-radius:8px; padding:11px 16px; cursor:pointer; transition:transform .1s, opacity .15s;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .btn-add{ background:var(--ink); color:var(--paper); }
+  .btn-add.added{ background:var(--green); }
+  .btn-primary{ background:var(--coral); color:#fff; }
+  .btn-ghost{ background:transparent; border:2px solid var(--ink); color:var(--ink); }
+
+  .order-row{ display:flex; gap:8px; }
+  .size-select{
+    flex:1.3; font-family:'IBM Plex Mono'; font-size:13px; border:1.5px solid var(--paper-2); border-radius:6px;
+    padding:8px 10px; background:#fff; color:var(--charcoal); cursor:pointer;
+  }
+  .qty-input{
+    flex:0.7; font-family:'IBM Plex Mono'; font-size:13px; border:1.5px solid var(--paper-2); border-radius:6px;
+    padding:8px 10px; background:#fff; color:var(--charcoal); text-align:center;
+  }
+  .size-select:focus-visible, .qty-input:focus-visible{ outline:2px solid var(--coral); outline-offset:1px; }
+  .added-line{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--green); font-weight:600; text-align:center; }
+
+  .guest-meal-panel{
+    margin-top:26px; background:#fff; border:1.5px solid var(--gold); border-radius:12px; padding:22px 24px;
+  }
+  .guest-meal-panel h3{ font-size:24px; color:var(--coral); }
+  .guest-meal-panel > p{ font-size:14px; opacity:0.7; margin-top:4px; max-width:60ch; }
+  .deadline-badge{
+    display:inline-block; margin-top:12px; background:rgba(232,92,74,0.1); color:var(--coral);
+    font-family:'IBM Plex Mono'; font-size:12.5px; font-weight:600; border-radius:8px; padding:9px 14px;
+  }
+  .guest-meal-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px; }
+  .gm-name{
+    flex:1; min-width:160px; font-family:'Karla'; font-size:14px; border:1px solid var(--paper-2);
+    border-radius:6px; padding:9px 12px; background:#fff;
+  }
+  .gm-check{ display:flex; align-items:center; gap:6px; font-family:'IBM Plex Mono'; font-size:12.5px; white-space:nowrap; }
+  .gm-check input{ accent-color:var(--green); }
+
+  /* FLOATING CART — fixed to the viewport, visible from any section */
+  .floating-cart{
+    position:fixed; left:0; right:0; bottom:0; z-index:200;
+    box-shadow:0 -10px 30px rgba(0,0,0,0.18);
+  }
+  .fc-bar{
+    width:100%; border:none; cursor:pointer;
+    background:var(--ink); color:var(--paper); padding:14px 22px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    font-family:'Karla'; font-weight:700; font-size:14px;
+  }
+  .fc-bar:focus-visible{ outline:2px solid var(--gold); outline-offset:-3px; }
+  .fc-label{ font-size:13px; opacity:0.8; font-weight:600; }
+  .fc-total{ font-family:'IBM Plex Mono'; font-size:17px; color:var(--gold); }
+  .fc-chevron{ font-family:'IBM Plex Mono'; font-size:11px; opacity:0.75; text-transform:uppercase; letter-spacing:0.04em; }
+
+  .fc-list{
+    max-height:0; overflow-y:auto; background:#fff; transition:max-height 0.25s ease;
+    border-top:1px solid var(--paper-2);
+  }
+  .fc-list.open{ max-height:46vh; padding:6px 20px; }
+  .os-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--paper-2); flex-wrap:wrap; }
+  .os-row:last-child{ border-bottom:none; }
+  .os-name{ flex:1; min-width:140px; font-size:14px; font-weight:700; }
+  .os-controls{ display:flex; align-items:center; gap:10px; }
+  .os-stepper{ display:flex; align-items:center; gap:6px; }
+  .os-stepper button{
+    width:26px; height:26px; border-radius:6px; border:1px solid var(--paper-2); background:#fff;
+    cursor:pointer; font-family:'IBM Plex Mono'; font-size:15px; line-height:1;
+  }
+  .os-stepper button:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .os-stepper span{ font-family:'IBM Plex Mono'; font-size:13px; min-width:16px; text-align:center; }
+  .os-price{ font-family:'IBM Plex Mono'; font-size:13px; opacity:0.7; min-width:56px; text-align:right; }
+  .os-remove{
+    width:26px; height:26px; border-radius:6px; border:1px solid var(--paper-2); background:#fff;
+    color:var(--coral); cursor:pointer; font-size:15px; line-height:1;
+  }
+  .os-remove:focus-visible{ outline:2px solid var(--coral); outline-offset:2px; }
+
+  /* DUES */
+  .dues-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+  .plan-toggle{ display:flex; gap:8px; background:var(--paper-2); padding:5px; border-radius:10px; width:fit-content; margin-bottom:22px;}
+  .plan-toggle button{
+    font-family:'Karla'; font-weight:700; font-size:13px; border:none; background:none; padding:9px 16px;
+    border-radius:7px; cursor:pointer; color:var(--charcoal); opacity:0.55;
+  }
+  .plan-toggle button.active{ background:#fff; opacity:1; box-shadow:0 2px 6px rgba(0,0,0,0.08); color:var(--coral); }
+  .gauge{ background:var(--paper-2); border-radius:10px; height:14px; overflow:hidden; margin:14px 0; }
+  .gauge-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--coral)); width:0%; transition:width .4s ease; }
+  .dues-row{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:14px; margin:8px 0; }
+  .total-breakdown{
+    background:#fff; border:1px solid var(--paper-2); border-radius:12px; padding:16px 20px;
+    margin-bottom:24px; max-width:480px;
+  }
+  .tb-row{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:13.5px; padding:6px 0; opacity:0.75; }
+  .tb-row.tb-total{
+    border-top:1px solid var(--paper-2); margin-top:4px; padding-top:12px;
+    font-weight:700; font-size:16px; color:var(--coral); opacity:1;
+  }
+  .dues-row .k{ opacity:0.6; }
+  .month-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:18px; }
+  .month-chip{
+    background:#fff; border:1px solid var(--paper-2); border-radius:8px; padding:8px 6px; text-align:center;
+    font-family:'IBM Plex Mono'; font-size:11px;
+  }
+  .month-chip .amt{ display:block; font-weight:600; color:var(--green); margin-top:2px; }
+  .dues-card{
+    background:#fff; color:var(--charcoal); border-radius:10px; padding:0 26px 26px;
+    border:1px solid #DCE1E6; box-shadow:0 1px 3px rgba(20,30,40,0.06);
+  }
+  .secure-head{
+    display:flex; align-items:center; gap:8px; color:#fff; background:#1F2D3D;
+    margin:0 -26px 22px; padding:14px 26px; border-radius:10px 10px 0 0;
+    font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; letter-spacing:0.1em; font-weight:600;
+  }
+  .field{ margin:14px 0; }
+  .field label{ display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#5B6773; font-weight:700; margin-bottom:6px; }
+  .field input{
+    width:100%; background:#F7F9FA; border:1px solid #CBD3DA; color:var(--charcoal);
+    border-radius:6px; padding:11px 12px; font-family:'IBM Plex Mono'; font-size:14px;
+  }
+  .field input::placeholder{ color:#9AA5AF; }
+  .field input:focus-visible{ outline:2px solid #1F2D3D; outline-offset:1px; }
+  .field-row{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:10px; }
+  .card-input-wrap{ position:relative; }
+  .card-input-wrap input{ padding-right:110px; }
+  .card-icons{
+    position:absolute; right:12px; top:50%; transform:translateY(-50%);
+    font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:0.04em; color:#8A96A3; font-weight:600;
+  }
+  .trust-row{
+    display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px;
+    font-family:'IBM Plex Mono'; font-size:11px; color:#7C8792;
+  }
+  .trust-row .divider{ opacity:0.5; }
+
+  /* SMS + RSVP */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .rsvp-card{ background:#fff; border:1px solid var(--paper-2); border-radius:14px; padding:26px; }
+  .chip-row{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .chip{
+    font-size:13px; font-weight:700; border:2px solid var(--paper-2); border-radius:999px; padding:8px 16px; cursor:pointer; background:#fff;
+  }
+  .chip.sel{ border-color:var(--green); color:var(--green); background:rgba(76,122,99,0.08); }
+  .ticket .chip-row{ margin-top:0; gap:6px; }
+  .ticket .chip{ font-size:11.5px; padding:6px 12px; border-width:1.5px; font-family:'IBM Plex Mono'; }
+
+  .ticket-confirm-grid{ display:grid; grid-template-columns: 0.85fr 1.15fr; gap:32px; align-items:start; }
+
+  .wallet-pass{
+    background:linear-gradient(160deg, var(--ink), #16222E);
+    color:var(--paper); border-radius:22px; padding:24px; box-shadow:0 20px 44px rgba(0,0,0,0.28);
+  }
+  .wp-top{ text-align:center; }
+  .wp-brand{ font-family:'Bebas Neue'; font-size:18px; letter-spacing:0.08em; color:var(--gold); }
+  .wp-sub{ font-family:'IBM Plex Mono'; font-size:11px; opacity:0.65; margin-top:4px; }
+  .wp-divider{ border-top:1px dashed rgba(251,243,227,0.25); margin:16px 0; }
+  .wp-row{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:13px; margin:8px 0; }
+  .wp-row .wp-k{ opacity:0.55; text-transform:uppercase; font-size:11px; letter-spacing:0.06em; }
+  .wp-qr{ display:flex; justify-content:center; margin:14px 0 8px; }
+  .wp-qr svg{ border-radius:8px; }
+  .wp-code{ text-align:center; font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.1em; opacity:0.6; margin-bottom:16px; }
+  .wallet-btn{
+    width:100%; background:#000; color:#fff; border:none; border-radius:10px; padding:12px;
+    font-family:'Karla'; font-weight:700; font-size:13.5px; cursor:pointer;
+  }
+  .wallet-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+  .email-preview{ background:#fff; border:1px solid #DCE1E6; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(20,30,40,0.06); }
+  .email-head{ display:flex; align-items:center; gap:6px; background:#F1F3F5; padding:10px 14px; border-bottom:1px solid #E2E6E9; }
+  .email-dot{ width:10px; height:10px; border-radius:50%; }
+  .email-dot.red{ background:#EC6A5E; } .email-dot.yellow{ background:#F4BF4F; } .email-dot.green{ background:#61C454; }
+  .email-app{ margin-left:8px; font-family:'IBM Plex Mono'; font-size:11px; color:#7C8792; }
+  .email-meta{ padding:14px 20px; border-bottom:1px solid #EEF1F3; font-size:13px; color:#3A444D; }
+  .email-meta div{ margin:3px 0; }
+  .email-body{ padding:18px 20px 22px; font-size:14px; color:var(--charcoal); }
+  .email-body p{ margin:8px 0; }
+  .email-body ul{ margin:10px 0 10px 18px; }
+  .email-body li{ margin:5px 0; font-size:13.5px; }
+  .email-cta{
+    display:inline-block; margin-top:14px; background:var(--coral); color:#fff; font-weight:700;
+    font-size:13px; padding:10px 18px; border-radius:7px;
+  }
+
+  footer{ background:var(--ink); color:var(--paper-2); padding:40px 0; margin-top:30px; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:13px; }
+  footer .note{ font-family:'IBM Plex Mono'; font-size:12px; opacity:0.6; max-width:60ch; }
+
+  @media (max-width: 780px){
+    .hero-grid, .dues-wrap, .split, .ticket-confirm-grid{ grid-template-columns:1fr; }
+    .field-row{ grid-template-columns:1fr 1fr; }
+    .grid3{ grid-template-columns:1fr; }
+    .month-grid{ grid-template-columns:repeat(3,1fr); }
+    .ticket{ transform:none; margin-top:24px; }
+    .navlinks{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">THE <span>WATKINS</span> FAMILY REUNION</div>
+    <div class="navlinks">
+      <a href="#agenda">Agenda</a>
+      <a href="#meals">Meals</a>
+      <a href="#shirts">Shirt(s)</a>
+      <a href="#dues">Dues</a>
+      <a href="#rsvp">Reminders</a>
+      <a href="#ticket-confirm">Ticket</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">● Labor Day Weekend</div>
+      <h1>ONE FAMILY.<br>ONE <span class="em">WEEKEND.</span></h1>
+      <p class="sub">Every RSVP, meal, t-shirt, and dollar of dues — in one place, so you always know what's due and what's next.</p>
+      <div class="hero-meta">
+        <div><div class="k">Weekend</div><div class="v">Sep 3–6, 2027</div></div>
+        <div><div class="k">Host City</div><div class="v">Stanton, TN</div></div>
+        <div><div class="k">Dues Deadline</div><div class="v">Aug 1, 2027</div></div>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="admit-row">
+        <div class="admit">PARTY OF <span id="partyCount">4</span></div>
+        <button class="link-btn" id="toggleGuests" aria-expanded="false">Manage guests ▾</button>
+      </div>
+      <div class="row"><span class="k">Household</span><span>Jones · #0042</span></div>
+
+      <div id="guestPanel" class="guest-panel" hidden>
+        <div class="guest-list" id="guestList">
+          <div class="guest-line"><input type="text" value="Karen Jones" placeholder="Guest name"><button class="rm-guest" aria-label="Remove guest">×</button></div>
+          <div class="guest-line"><input type="text" value="" placeholder="Guest name"><button class="rm-guest" aria-label="Remove guest">×</button></div>
+          <div class="guest-line"><input type="text" value="" placeholder="Guest name"><button class="rm-guest" aria-label="Remove guest">×</button></div>
+          <div class="guest-line"><input type="text" value="" placeholder="Guest name"><button class="rm-guest" aria-label="Remove guest">×</button></div>
+        </div>
+        <button class="btn btn-ghost" id="addGuest" style="width:100%; margin-top:8px; padding:9px;">+ Add guest</button>
+      </div>
+
+      <div class="perf"></div>
+      <div class="k" style="font-size:11px; margin-bottom:8px;">Which days are you in for?</div>
+      <div class="chip-row" id="ticketChipRow">
+        <div class="chip sel">Friday</div>
+        <div class="chip sel">Saturday</div>
+        <div class="chip">Sunday</div>
+        <div class="chip">Monday</div>
+      </div>
+      <button class="btn btn-primary" id="confirmRsvpBtn" style="width:100%; margin-top:12px;">Confirm RSVP</button>
+
+      <div class="perf"></div>
+      <div class="row"><span class="k">Dues status</span><span style="color:var(--green); font-weight:600;">$20 paid / $50 total</span></div>
+      <div class="row"><span class="k">Shirt</span><a href="#shirts" class="ticket-link">Order below ↓</a></div>
+      <div class="perf"></div>
+      <div class="k" style="font-size:11px;">Countdown to kickoff</div>
+      <div class="countdown" id="countdown">
+        <div class="cell"><div class="num" id="cd-d">--</div><div class="lab">Days</div></div>
+        <div class="cell"><div class="num" id="cd-h">--</div><div class="lab">Hrs</div></div>
+        <div class="cell"><div class="num" id="cd-m">--</div><div class="lab">Min</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Weekend Agenda</h2>
+      <div class="tag">4 Days · Full Lineup</div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-day="fri">FRIDAY</button>
+      <button class="tab" data-day="sat">SATURDAY</button>
+      <button class="tab" data-day="sun">SUNDAY</button>
+      <button class="tab" data-day="mon">MONDAY</button>
+    </div>
+
+    <div class="day-panel active" id="day-fri">
+      <div class="agenda-item"><div class="time">12:00 PM</div><div><div class="what">Welcome Back to Stanton 😉</div><div class="where">(Or if you're already home — hey to you too!)</div></div></div>
+      <div class="agenda-item"><div class="time">6:00 PM</div><div><div class="what">Uncle D's Cookout</div><div class="where">Home House</div></div></div>
+      <div class="agenda-item"><div class="time">9:00 PM+</div><div><div class="what">Kickback</div><div class="where">Home House</div></div></div>
+    </div>
+
+    <div class="day-panel" id="day-sat">
+      <div class="agenda-item"><div class="time">9:00 AM</div><div><div class="what">Family Fun Run / Walk</div><div class="where">Stanton City Park — All ages welcome</div></div></div>
+      <div class="agenda-item"><div class="time">All Day</div><div><div class="what">On Your Own</div><div class="where">Rest, visit, explore — no set plans</div></div></div>
+      <div class="agenda-item"><div class="time">7:00 PM</div><div><div class="what">Optional Dinner Meetup</div><div class="where">Jackson, TN — If we want to link up!</div></div></div>
+    </div>
+
+    <div class="day-panel" id="day-sun">
+      <div class="agenda-item"><div class="time">On Your Own</div><div><div class="what">Family Worship & Reflection</div><div class="where">Head to church, or praise Him where you are</div></div></div>
+      <div class="agenda-item"><div class="time">6:00 PM</div><div><div class="what">Family Reunion Start — Sunday Dinner</div><div class="where">Douglas Community Center — Soul food, ticketed, order below</div></div></div>
+      <div class="agenda-item"><div class="time">8:00 PM</div><div><div class="what">Family Talent Show</div><div class="where">Douglas Community Center</div></div></div>
+      <div class="agenda-item"><div class="time">9:00 PM</div><div><div class="what">Game Time — Until It's Ova</div><div class="where">Douglas Community Center</div></div></div>
+    </div>
+
+    <div class="day-panel" id="day-mon">
+      <div class="agenda-item"><div class="time">10:00 AM</div><div><div class="what">Monday Brunch</div><div class="where">Douglas Community Center — Cooked by the family, ticketed, order below</div></div></div>
+      <div class="agenda-item"><div class="time">12:30 PM</div><div><div class="what">Safe Travels Send-Off</div><div class="where">Douglas Community Center — Last hugs, group photo, safe travels</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEALS -->
+<section id="meals" style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>À La Carte Meals</h2>
+      <div class="tag">Order below · By Jul 1</div>
+    </div>
+    <div class="grid3" id="meal-cards">
+      <div class="card" data-price="28" data-name="Sunday Dinner">
+        <h3>Sunday Dinner</h3>
+        <div class="price">$28 / plate</div>
+        <p>Soul food spread — fried chicken, smothered pork chops, mac & cheese, candied yams, collard greens, cornbread, peach cobbler.</p>
+        <div class="order-row">
+          <input type="number" class="qty-input" min="1" value="1" aria-label="Quantity">
+        </div>
+        <button class="btn btn-add">Add to order</button>
+        <div class="added-line" hidden>Added: <span class="added-count">0</span></div>
+      </div>
+      <div class="card" data-price="18" data-name="Monday Brunch">
+        <h3>Monday Brunch</h3>
+        <div class="price">$18 / plate</div>
+        <p>Cooked by the family — you already know the menu 😊</p>
+        <div class="order-row">
+          <input type="number" class="qty-input" min="1" value="1" aria-label="Quantity">
+        </div>
+        <button class="btn btn-add">Add to order</button>
+        <div class="added-line" hidden>Added: <span class="added-count">0</span></div>
+      </div>
+      <div class="card" data-price="12" data-name="Kids Plate (12 & under)">
+        <h3>Kids Plate</h3>
+        <div class="price">$12 / plate</div>
+        <p>Chicken tenders, mac & cheese, fruit cup, juice box. Ages 12 & under.</p>
+        <div class="order-row">
+          <input type="number" class="qty-input" min="1" value="1" aria-label="Quantity">
+        </div>
+        <button class="btn btn-add">Add to order</button>
+        <div class="added-line" hidden>Added: <span class="added-count">0</span></div>
+      </div>
+    </div>
+
+    <div class="guest-meal-panel">
+      <h3>Bringing a Guest?</h3>
+      <p>If your household is bringing a guest who isn't family, RSVP them and pay for their meals here.</p>
+      <div class="deadline-badge">⏰ Guest RSVP &amp; meal payment due by <strong>Aug 20, 2027</strong> — 2 weeks before the weekend.</div>
+
+      <div id="guestMealList">
+        <div class="guest-meal-row">
+          <input type="text" class="gm-name" placeholder="Guest name">
+          <label class="gm-check"><input type="checkbox" class="gm-sun"> Sun Dinner — $28</label>
+          <label class="gm-check"><input type="checkbox" class="gm-mon"> Mon Brunch — $18</label>
+          <button class="rm-guest gm-remove" aria-label="Remove guest">×</button>
+        </div>
+      </div>
+      <button class="btn btn-ghost" id="addGuestMeal" style="margin-top:10px;">+ Add another guest</button>
+      <button class="btn btn-primary" id="confirmGuestMeals" style="width:100%; margin-top:14px;">RSVP guest(s) &amp; pay for meals</button>
+    </div>
+  </div>
+</section>
+
+<!-- SHIRTS -->
+<section id="shirts">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Shirt(s)</h2>
+      <div class="tag">Order below · Locks Jul 1</div>
+    </div>
+    <div class="grid3 grid-2col" id="shirt-cards">
+      <div class="card" data-price="20" data-name="Classic Tee">
+        <h3>Classic Tee</h3>
+        <div class="price">$20</div>
+        <p>2027 crest front, family name back. Unisex fit.</p>
+        <div class="order-row">
+          <select class="size-select"><option>S</option><option>M</option><option selected>L</option><option>XL</option><option>2XL</option></select>
+          <input type="number" class="qty-input" min="1" value="1" aria-label="Quantity">
+        </div>
+        <button class="btn btn-add">Add to order</button>
+        <div class="added-line" hidden>Added: <span class="added-count">0</span></div>
+      </div>
+      <div class="card" data-price="14" data-name="Youth Tee">
+        <h3>Youth Tee</h3>
+        <div class="price">$14</div>
+        <p>Same design, kid sizing. Ages 4–14.</p>
+        <div class="order-row">
+          <select class="size-select"><option selected>YS</option><option>YM</option><option>YL</option></select>
+          <input type="number" class="qty-input" min="1" value="1" aria-label="Quantity">
+        </div>
+        <button class="btn btn-add">Add to order</button>
+        <div class="added-line" hidden>Added: <span class="added-count">0</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUES -->
+<section id="dues" style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Family Dues</h2>
+      <div class="tag">$50 dues + your orders</div>
+    </div>
+
+    <div class="total-breakdown">
+      <div class="tb-row"><span>Family dues</span><span>$50.00</span></div>
+      <div class="tb-row"><span>Meals &amp; shirts ordered above</span><span id="ordersSubtotal">$0.00</span></div>
+      <div class="tb-row tb-total"><span>Total you can pay here</span><span id="combinedTotalText">$50.00</span></div>
+    </div>
+
+    <div class="dues-wrap">
+      <div>
+        <div class="plan-toggle">
+          <button class="active" data-plan="full">Pay in full</button>
+          <button data-plan="monthly">12-month plan</button>
+        </div>
+
+        <div id="plan-full">
+          <div class="dues-row"><span class="k">Total due</span><span id="fullTotalDue">$50.00</span></div>
+          <div class="dues-row"><span class="k">Due date</span><span>Aug 1, 2027</span></div>
+          <div class="gauge"><div class="gauge-fill" style="width:100%;"></div></div>
+          <p style="font-size:13px; opacity:0.65;">One charge to the card on file on your chosen date.</p>
+        </div>
+
+        <div id="plan-monthly" style="display:none;">
+          <div class="dues-row"><span class="k">Monthly amount</span><span id="monthlyAmountText">$20.83 × 12</span></div>
+          <div class="dues-row"><span class="k">First charge</span><span id="firstChargeText">—</span></div>
+          <div class="gauge"><div class="gauge-fill" id="monthlyGaugeFill" style="width:8.3%;"></div></div>
+          <p style="font-size:13px; opacity:0.65;">Auto-charged to the card on file on the same day each month, starting from your pay date below.</p>
+          <div class="month-grid" id="monthGrid"></div>
+        </div>
+      </div>
+
+      <div class="dues-card">
+        <div class="secure-head">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10V8a6 6 0 1112 0v2" stroke="currentColor" stroke-width="2"/><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Secure Payment</span>
+        </div>
+        <div class="field"><label>Cardholder name</label><input type="text" placeholder="Karen Jones"></div>
+        <div class="field">
+          <label>Card number</label>
+          <div class="card-input-wrap">
+            <input type="text" placeholder="1234  5678  9012  3456">
+            <span class="card-icons">VISA&nbsp;&nbsp;MC&nbsp;&nbsp;AMEX</span>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Expiration</label><input type="text" placeholder="MM / YY"></div>
+          <div class="field"><label>CVC</label><input type="text" placeholder="•••"></div>
+          <div class="field"><label>Billing ZIP</label><input type="text" placeholder="38069"></div>
+        </div>
+        <div class="field" id="payDateField" style="display:none;">
+          <label>Choose your pay date each cycle</label>
+          <input type="text" id="payDateInput" placeholder="e.g. 1 or 15" inputmode="numeric">
+        </div>
+        <button class="btn btn-primary" id="duesSubmitBtn" style="width:100%; margin-top:6px;">Make payment</button>
+        <div class="trust-row">
+          <span>🔒 256-bit SSL encrypted</span>
+          <span class="divider">·</span>
+          <span>Powered by Stripe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMS -->
+<section id="rsvp">
+  <div class="wrap" style="max-width:520px;">
+    <div class="rsvp-card" style="background:var(--ink); color:var(--paper); border:none;">
+      <h2 style="font-size:30px; margin-bottom:14px; color:var(--gold);">Text Reminders</h2>
+      <p style="font-size:14px; color:var(--paper-2); margin-bottom:16px;">Get a text before dues, shirt orders, and RSVP deadlines hit — no digging through email.</p>
+      <div class="field"><label style="color:var(--gold);">Mobile number</label><input type="text" placeholder="(555) 555-5555"></div>
+      <button class="btn" style="width:100%; background:var(--gold); color:var(--ink);">Turn on text reminders</button>
+      <p class="mono" style="font-size:11px; opacity:0.55; margin-top:14px;">Msg & data rates may apply. Reply STOP anytime to opt out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL TICKET + EMAIL CONFIRMATION -->
+<section id="ticket-confirm" style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your Digital Ticket</h2>
+      <div class="tag">Sent automatically after RSVP</div>
+    </div>
+
+    <div class="ticket-confirm-grid">
+      <div class="wallet-pass">
+        <div class="wp-top">
+          <div class="wp-brand">WATKINS FAMILY REUNION</div>
+          <div class="wp-sub">Labor Day Weekend · Stanton, TN</div>
+        </div>
+        <div class="wp-divider"></div>
+        <div class="wp-row"><span class="wp-k">Guest</span><span class="wp-v">Karen Jones</span></div>
+        <div class="wp-row"><span class="wp-k">Party</span><span class="wp-v">4 guests</span></div>
+        <div class="wp-row"><span class="wp-k">Days</span><span class="wp-v">Fri · Sat</span></div>
+        <div class="wp-row"><span class="wp-k">Dues</span><span class="wp-v" style="color:var(--gold);">$20 paid / $50 total</span></div>
+        <div class="wp-divider"></div>
+        <div class="wp-qr" aria-hidden="true">
+          <svg viewBox="0 0 70 70" width="86" height="86">
+            <rect width="70" height="70" fill="#fff"/>
+            <rect x="4" y="4" width="18" height="18" fill="#1C2B39"/><rect x="8" y="8" width="10" height="10" fill="#fff"/><rect x="11" y="11" width="4" height="4" fill="#1C2B39"/>
+            <rect x="48" y="4" width="18" height="18" fill="#1C2B39"/><rect x="52" y="8" width="10" height="10" fill="#fff"/><rect x="55" y="11" width="4" height="4" fill="#1C2B39"/>
+            <rect x="4" y="48" width="18" height="18" fill="#1C2B39"/><rect x="8" y="52" width="10" height="10" fill="#fff"/><rect x="11" y="55" width="4" height="4" fill="#1C2B39"/>
+            <rect x="28" y="6" width="4" height="4" fill="#1C2B39"/><rect x="36" y="6" width="4" height="4" fill="#1C2B39"/>
+            <rect x="28" y="14" width="4" height="4" fill="#1C2B39"/><rect x="34" y="18" width="4" height="4" fill="#1C2B39"/>
+            <rect x="26" y="28" width="4" height="4" fill="#1C2B39"/><rect x="34" y="28" width="4" height="4" fill="#1C2B39"/><rect x="42" y="28" width="4" height="4" fill="#1C2B39"/>
+            <rect x="28" y="36" width="4" height="4" fill="#1C2B39"/><rect x="48" y="36" width="4" height="4" fill="#1C2B39"/><rect x="56" y="36" width="4" height="4" fill="#1C2B39"/>
+            <rect x="30" y="44" width="4" height="4" fill="#1C2B39"/><rect x="38" y="48" width="4" height="4" fill="#1C2B39"/><rect x="46" y="44" width="4" height="4" fill="#1C2B39"/>
+            <rect x="28" y="56" width="4" height="4" fill="#1C2B39"/><rect x="36" y="60" width="4" height="4" fill="#1C2B39"/><rect x="44" y="56" width="4" height="4" fill="#1C2B39"/><rect x="52" y="60" width="4" height="4" fill="#1C2B39"/>
+          </svg>
+        </div>
+        <div class="wp-code">HH-0042-WATKINS</div>
+        <button class="wallet-btn">+ Add to Apple Wallet</button>
+      </div>
+
+      <div class="email-preview">
+        <div class="email-head">
+          <span class="email-dot red"></span><span class="email-dot yellow"></span><span class="email-dot green"></span>
+          <span class="email-app">Mail</span>
+        </div>
+        <div class="email-meta">
+          <div><strong>From:</strong> Watkins Family Reunion &lt;noreply@watkinsreunion.com&gt;</div>
+          <div><strong>Subject:</strong> You're confirmed — ticket, meals & payment inside</div>
+        </div>
+        <div class="email-body">
+          <p>Hi Karen,</p>
+          <p>You're all set for the Watkins Family Reunion in Stanton, TN this year. Here's your confirmation:</p>
+          <ul>
+            <li><strong>RSVP:</strong> Friday &amp; Saturday</li>
+            <li><strong>Party size:</strong> 4 guests</li>
+            <li><strong>Meals ordered:</strong> 2× Sunday Dinner, 1× Monday Brunch</li>
+            <li><strong>Shirts ordered:</strong> 2× Classic Tee (L), 1× Youth Tee (YS)</li>
+            <li><strong>Dues:</strong> $20 paid / $50 total — auto-pay active</li>
+          </ul>
+          <p>Your ticket is attached below — add it to your phone's wallet so it's on hand at check-in.</p>
+          <div class="email-cta">View &amp; Add Ticket</div>
+        </div>
+      </div>
+    </div>
+    <p class="mono" style="font-size:12px; opacity:0.55; margin-top:16px;">Mockup only — a live build sends this automatically after RSVP, using a wallet-pass service and a transactional email provider.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">WATKINS FAMILY REUNION</div>
+    <div class="note">Prototype view — this is a static mockup of the flow. Live payments, auto-pay, and SMS will connect via Stripe + Twilio when built out in Claude Code.</div>
+  </div>
+</footer>
+
+<!-- FLOATING CART — visible from anywhere on the page, not tied to one section -->
+<div class="floating-cart" id="floatingCart" hidden>
+  <div class="fc-list" id="fcList"></div>
+  <button class="fc-bar" id="fcToggle" aria-expanded="false">
+    <span class="fc-label" id="fcLabel">0 items</span>
+    <span class="fc-total" id="fcTotal">$0.00</span>
+    <span class="fc-chevron" id="fcChevron">View order ▲</span>
+  </button>
+</div>
+
+<script>
+  // Guest list management
+  const guestPanel = document.getElementById('guestPanel');
+  const toggleGuests = document.getElementById('toggleGuests');
+  const guestList = document.getElementById('guestList');
+  const addGuestBtn = document.getElementById('addGuest');
+  const partyCount = document.getElementById('partyCount');
+
+  function updatePartyCount(){
+    const filled = guestList.querySelectorAll('.guest-line input').length;
+    partyCount.textContent = filled;
+  }
+
+  toggleGuests.addEventListener('click', ()=>{
+    const isOpen = !guestPanel.hidden;
+    guestPanel.hidden = isOpen;
+    toggleGuests.setAttribute('aria-expanded', String(!isOpen));
+    toggleGuests.textContent = isOpen ? 'Manage guests ▾' : 'Manage guests ▴';
+  });
+
+  addGuestBtn.addEventListener('click', ()=>{
+    const line = document.createElement('div');
+    line.className = 'guest-line';
+    line.innerHTML = '<input type="text" value="" placeholder="Guest name"><button class="rm-guest" aria-label="Remove guest">×</button>';
+    guestList.appendChild(line);
+    line.querySelector('.rm-guest').addEventListener('click', ()=>{ line.remove(); updatePartyCount(); });
+    line.querySelector('input').focus();
+    updatePartyCount();
+  });
+
+  guestList.querySelectorAll('.rm-guest').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ e.target.closest('.guest-line').remove(); updatePartyCount(); });
+  });
+
+  updatePartyCount();
+
+  // Floating cart expand/collapse
+  const fcToggle = document.getElementById('fcToggle');
+  const fcList = document.getElementById('fcList');
+  const fcChevron = document.getElementById('fcChevron');
+  fcToggle.addEventListener('click', ()=>{
+    const isOpen = fcList.classList.toggle('open');
+    fcToggle.setAttribute('aria-expanded', String(isOpen));
+    fcChevron.textContent = isOpen ? 'Hide order ▾' : 'View order ▲';
+  });
+
+  // Wallet button (mock)
+  const walletBtn = document.querySelector('.wallet-btn');
+  if(walletBtn){
+    walletBtn.addEventListener('click', ()=>{
+      const original = walletBtn.textContent;
+      walletBtn.textContent = 'Added ✓';
+      setTimeout(()=>{ walletBtn.textContent = original; }, 2000);
+    });
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('day-'+tab.dataset.day).classList.add('active');
+    });
+  });
+
+  // Cart
+  let cart = [];
+  let itemCounter = 0;
+  const DUES_AMOUNT = 50;
+  function updateCart(){
+    const count = cart.reduce((s,i)=> s + (i.qty || 1), 0);
+    const total = cart.reduce((s,i)=> s + i.price * (i.qty || 1), 0);
+    const floatingCart = document.getElementById('floatingCart');
+    floatingCart.hidden = cart.length === 0;
+    document.getElementById('fcLabel').textContent = count + (count===1 ? ' item' : ' items');
+    document.getElementById('fcTotal').textContent = '$' + total.toFixed(2);
+    updateAddedLines();
+    renderOrderSummary();
+    updateDuesTotals();
+  }
+
+  function updateAddedLines(){
+    document.querySelectorAll('.card').forEach(card=>{
+      const addedLine = card.querySelector('.added-line');
+      const addedCount = card.querySelector('.added-count');
+      if(!addedLine) return;
+      const name = card.dataset.name;
+      const total = cart.filter(i=> i.baseName === name).reduce((s,i)=> s + i.qty, 0);
+      if(total > 0){
+        addedLine.hidden = false;
+        addedCount.textContent = total;
+      } else {
+        addedLine.hidden = true;
+      }
+    });
+  }
+
+  function renderOrderSummary(){
+    const list = document.getElementById('fcList');
+    list.innerHTML = '';
+    cart.forEach(item=>{
+      const row = document.createElement('div');
+      row.className = 'os-row';
+      row.innerHTML =
+        '<div class="os-name">' + item.name + '</div>' +
+        '<div class="os-controls">' +
+          '<div class="os-stepper">' +
+            '<button class="os-dec" aria-label="Decrease quantity">−</button>' +
+            '<span>' + item.qty + '</span>' +
+            '<button class="os-inc" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+          '<div class="os-price">$' + (item.price * item.qty).toFixed(2) + '</div>' +
+          '<button class="os-remove" aria-label="Remove item">×</button>' +
+        '</div>';
+      row.querySelector('.os-dec').addEventListener('click', ()=>{
+        item.qty = Math.max(1, item.qty - 1);
+        updateCart();
+      });
+      row.querySelector('.os-inc').addEventListener('click', ()=>{
+        item.qty += 1;
+        updateCart();
+      });
+      row.querySelector('.os-remove').addEventListener('click', ()=>{
+        cart = cart.filter(i=> i.id !== item.id);
+        updateCart();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  function updateDuesTotals(){
+    const subtotal = cart.reduce((s,i)=> s + i.price * (i.qty || 1), 0);
+    const combined = DUES_AMOUNT + subtotal;
+    document.getElementById('ordersSubtotal').textContent = '$' + subtotal.toFixed(2);
+    document.getElementById('combinedTotalText').textContent = '$' + combined.toFixed(2);
+    document.getElementById('fullTotalDue').textContent = '$' + combined.toFixed(2);
+    renderDuesSchedule();
+  }
+
+  document.querySelectorAll('.card .btn-add').forEach(btn=>{
+    const card = btn.closest('.card');
+    const sizeSelect = card.querySelector('.size-select');
+    const qtyInput = card.querySelector('.qty-input');
+    const price = parseFloat(card.dataset.price);
+    const name = card.dataset.name;
+
+    btn.addEventListener('click', ()=>{
+      const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value) || 1) : 1;
+      const label = sizeSelect ? name + ' (' + sizeSelect.value + ')' : name;
+      cart.push({name: label, baseName: name, price, qty, id:'item-'+(itemCounter++)});
+      updateCart();
+    });
+  });
+
+  // Guest RSVP + meal payment
+  const guestMealList = document.getElementById('guestMealList');
+  function wireGuestRow(row){
+    row.querySelector('.gm-remove').addEventListener('click', ()=> row.remove());
+  }
+  guestMealList.querySelectorAll('.guest-meal-row').forEach(wireGuestRow);
+
+  document.getElementById('addGuestMeal').addEventListener('click', ()=>{
+    const row = document.createElement('div');
+    row.className = 'guest-meal-row';
+    row.innerHTML = '<input type="text" class="gm-name" placeholder="Guest name"><label class="gm-check"><input type="checkbox" class="gm-sun"> Sun Dinner — $28</label><label class="gm-check"><input type="checkbox" class="gm-mon"> Mon Brunch — $18</label><button class="rm-guest gm-remove" aria-label="Remove guest">×</button>';
+    guestMealList.appendChild(row);
+    wireGuestRow(row);
+    row.querySelector('.gm-name').focus();
+  });
+
+  document.getElementById('confirmGuestMeals').addEventListener('click', ()=>{
+    guestMealList.querySelectorAll('.guest-meal-row').forEach(row=>{
+      const gname = row.querySelector('.gm-name').value || 'Guest';
+      const sun = row.querySelector('.gm-sun').checked;
+      const mon = row.querySelector('.gm-mon').checked;
+      if(sun) cart.push({name: gname + ' — Sun Dinner (guest)', price:28, qty:1, id:'item-'+(itemCounter++)});
+      if(mon) cart.push({name: gname + ' — Mon Brunch (guest)', price:18, qty:1, id:'item-'+(itemCounter++)});
+    });
+    updateCart();
+    const btn = document.getElementById('confirmGuestMeals');
+    const original = btn.textContent;
+    btn.textContent = 'Guest RSVP saved ✓';
+    btn.disabled = true;
+    setTimeout(()=>{ btn.textContent = original; btn.disabled = false; }, 2200);
+  });
+
+  // Plan toggle
+  document.querySelectorAll('.plan-toggle button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.plan-toggle button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const plan = btn.dataset.plan;
+      document.getElementById('plan-full').style.display = plan==='full' ? 'block' : 'none';
+      document.getElementById('plan-monthly').style.display = plan==='monthly' ? 'block' : 'none';
+      document.getElementById('payDateField').style.display = plan==='monthly' ? 'block' : 'none';
+      document.getElementById('duesSubmitBtn').textContent = plan==='monthly' ? 'Save card & start plan' : 'Make payment';
+      if(plan==='monthly') renderDuesSchedule();
+    });
+  });
+
+  // Dynamic 12-month dues schedule — first charge & month grid are based on
+  // the real current date and whatever pay-date the person enters, not a fixed date.
+  function renderDuesSchedule(){
+    const payDateInput = document.getElementById('payDateInput');
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    const match = (payDateInput.value.match(/\d+/) || [])[0];
+    let day = match ? parseInt(match, 10) : today.getDate();
+    if(day < 1) day = 1;
+    if(day > 28) day = 28; // keeps it valid across every month
+
+    let firstCharge = new Date(today.getFullYear(), today.getMonth(), day);
+    if(firstCharge < today){
+      firstCharge = new Date(today.getFullYear(), today.getMonth() + 1, day);
+    }
+
+    document.getElementById('firstChargeText').textContent =
+      firstCharge.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+
+    // Combined total (dues + meals/shirts ordered) split across 12 months in cents,
+    // remainder spread across the first few months
+    const orderSubtotal = cart.reduce((s,i)=> s + i.price * (i.qty || 1), 0);
+    const totalCents = Math.round((DUES_AMOUNT + orderSubtotal) * 100);
+    const base = Math.floor(totalCents / 12);
+    const remainder = totalCents - base * 12;
+
+    document.getElementById('monthlyAmountText').textContent = '$' + (base/100).toFixed(2) + ' × 12';
+
+    const grid = document.getElementById('monthGrid');
+    grid.innerHTML = '';
+    for(let i=0; i<12; i++){
+      const d = new Date(firstCharge.getFullYear(), firstCharge.getMonth() + i, 1);
+      const cents = i < remainder ? base + 1 : base;
+      const label = d.toLocaleDateString('en-US', { month:'short' }).toUpperCase();
+      const chip = document.createElement('div');
+      chip.className = 'month-chip';
+      chip.innerHTML = label + '<span class="amt">$' + (cents/100).toFixed(2) + '</span>';
+      grid.appendChild(chip);
+    }
+  }
+  document.getElementById('payDateInput').addEventListener('input', renderDuesSchedule);
+  renderDuesSchedule();
+
+  // Chips (RSVP days)
+  document.querySelectorAll('.chip-row .chip').forEach(chip=>{
+    chip.addEventListener('click', ()=> chip.classList.toggle('sel'));
+  });
+
+  // Confirm RSVP — locks in headcount + selected days right in the ticket
+  const confirmRsvpBtn = document.getElementById('confirmRsvpBtn');
+  if(confirmRsvpBtn){
+    confirmRsvpBtn.addEventListener('click', ()=>{
+      const days = Array.from(document.querySelectorAll('#ticketChipRow .chip.sel')).map(c=> c.textContent);
+      const party = document.getElementById('partyCount').textContent;
+      const original = confirmRsvpBtn.textContent;
+      confirmRsvpBtn.textContent = days.length
+        ? 'RSVP confirmed — party of ' + party + ' ✓'
+        : 'Select at least one day';
+      confirmRsvpBtn.disabled = days.length > 0;
+      if(days.length > 0){
+        setTimeout(()=>{ confirmRsvpBtn.textContent = original; confirmRsvpBtn.disabled = false; }, 2600);
+      } else {
+        setTimeout(()=>{ confirmRsvpBtn.textContent = original; }, 1800);
+      }
+    });
+  }
+
+  // Countdown to Labor Day Weekend kickoff — Friday, Sep 3, 2027
+  const target = new Date('2027-09-03T17:00:00');
+  function tick(){
+    const now = new Date();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = h;
+    document.getElementById('cd-m').textContent = m;
+  }
+  tick();
+  setInterval(tick, 60000);
+</script>
+
+</body>
+</html>
